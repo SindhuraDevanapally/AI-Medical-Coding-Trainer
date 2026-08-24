@@ -1,0 +1,5 @@
+medical.db
+chatbot.db
+__pycache__/
+*.pyc
+.env

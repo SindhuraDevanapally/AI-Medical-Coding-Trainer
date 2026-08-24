@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Learning Progress</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+display:flex;
+height:100vh;
+background:#f4f7fb;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:250px;
+background:#0F52BA;
+padding:20px;
+color:white;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+text-decoration:none;
+color:white;
+padding:14px;
+margin:8px 0;
+border-radius:10px;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:white;
+color:#0F52BA;
+}
+
+/* Main */
+
+.main{
+flex:1;
+padding:30px;
+overflow:auto;
+}
+
+h1{
+color:#0F52BA;
+margin-bottom:20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+text-align:center;
+}
+
+.card h2{
+font-size:35px;
+color:#0F52BA;
+margin-bottom:10px;
+}
+
+.card p{
+color:gray;
+}
+
+/* Progress Bars */
+
+.section{
+
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+margin-bottom:25px;
+
+}
+
+.section h2{
+
+margin-bottom:20px;
+color:#0F52BA;
+
+}
+
+.progress{
+
+background:#ddd;
+
+height:20px;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-bottom:20px;
+
+}
+
+.bar{
+
+height:20px;
+
+background:#00C853;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+th{
+
+background:#0F52BA;
+
+color:white;
+
+padding:12px;
+
+}
+
+td{
+
+padding:12px;
+
+text-align:center;
+
+border-bottom:1px solid #ddd;
+
+}
+
+.footer{
+
+margin-top:30px;
+
+text-align:center;
+
+color:gray;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🏥 Medical AI</h2>
+
+<a href="/dashboard">🏠 Dashboard</a>
+
+<a href="/chatbot">💬 AI Chat</a>
+
+<a href="/learn">📚 Learn</a>
+
+<a href="/quiz">📝 Quiz</a>
+
+<a href="/progress">📈 Progress</a>
+
+<a href="/certificate">🏆 Certificate</a>
+
+<a href="/">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<h1>📈 Learning Progress</h1>
+
+<div class="cards">
+
+<div class="card">
+
+<h2>15</h2>
+
+<p>Topics Completed</p>
+
+</div>
+
+<div class="card">
+
+<h2>90%</h2>
+
+<p>Average Quiz Score</p>
+
+</div>
+
+<div class="card">
+
+<h2>18</h2>
+
+<p>Study Hours</p>
+
+</div>
+
+<div class="card">
+
+<h2>5</h2>
+
+<p>Day Streak</p>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>📚 Course Completion</h2>
+
+<p>Medical Coding</p>
+
+<div class="progress">
+<div class="bar" style="width:75%;"></div>
+</div>
+
+<p>ICD-10</p>
+
+<div class="progress">
+<div class="bar" style="width:60%;"></div>
+</div>
+
+<p>CPT</p>
+
+<div class="progress">
+<div class="bar" style="width:40%;"></div>
+</div>
+
+<p>HCPCS</p>
+
+<div class="progress">
+<div class="bar" style="width:25%;"></div>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>📝 Recent Quiz Results</h2>
+
+<table>
+
+<tr>
+
+<th>Date</th>
+
+<th>Topic</th>
+
+<th>Score</th>
+
+</tr>
+
+<tr>
+
+<td>09-07-2026</td>
+
+<td>ICD-10</td>
+
+<td>9 / 10</td>
+
+</tr>
+
+<tr>
+
+<td>08-07-2026</td>
+
+<td>CPT</td>
+
+<td>8 / 10</td>
+
+</tr>
+
+<tr>
+
+<td>07-07-2026</td>
+
+<td>Medical Terminology</td>
+
+<td>10 / 10</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="section">
+
+<h2>🎯 Next Goal</h2>
+
+<ul>
+
+<li>✅ Complete HCPCS Module</li>
+
+<li>✅ Score above 90% in next quiz</li>
+
+<li>✅ Complete Anatomy & Physiology</li>
+
+<li>🏆 Unlock Certificate</li>
+
+</ul>
+
+</div>
+
+<div class="footer">
+
+AI Medical Coding Trainer | Flask + Ollama + SQLite
+
+</div>
+
+</div>
+
+</body>
+
+</html>

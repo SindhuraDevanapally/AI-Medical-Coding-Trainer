@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Medical Coding Trainer</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+<h2>🏥 Medical AI</h2>
+
+<a href="/dashboard">
+<i class="fas fa-house"></i>
+Dashboard
+</a>
+
+<a href="/chatbot">
+<i class="fas fa-robot"></i>
+AI Assistant
+</a>
+
+<a href="/learn">
+<i class="fas fa-book"></i>
+Learn
+</a>
+
+<a href="/quiz">
+<i class="fas fa-circle-question"></i>
+Quiz
+</a>
+
+<a href="/progress">
+<i class="fas fa-chart-line"></i>
+Progress
+</a>
+
+<a href="/certificate">
+<i class="fas fa-award"></i>
+Certificate
+</a>
+
+<a href="/profile">
+<i class="fas fa-user"></i>
+Profile
+</a>
+
+<a href="/settings">
+<i class="fas fa-gear"></i>
+Settings
+</a>
+
+<a href="/logout">
+<i class="fas fa-right-from-bracket"></i>
+Logout
+</a>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+<!-- Header -->
+
+<div class="header">
+
+<div>
+
+<h1>
+
+🤖 AI Medical Coding Trainer
+
+</h1>
+
+<p>
+
+Powered by Flask + Ollama + Qwen2.5
+
+</p>
+
+</div>
+
+<div>
+
+<button
+class="btn btn-primary"
+onclick="toggleDarkMode()">
+
+🌙 Dark Mode
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Suggestions -->
+
+<div class="suggestions">
+
+<button onclick="fillQuestion('What is Medical Coding?')">
+
+Medical Coding
+
+</button>
+
+<button onclick="fillQuestion('Explain ICD-10')">
+
+ICD-10
+
+</button>
+
+<button onclick="fillQuestion('Explain CPT Codes')">
+
+CPT Codes
+
+</button>
+
+<button onclick="fillQuestion('Explain HCPCS Codes')">
+
+HCPCS
+
+</button>
+
+<button onclick="fillQuestion('Medical Coding Interview Questions')">
+
+Interview
+
+</button>
+
+<button onclick="fillQuestion('Explain Medical Terminology')">
+
+Terminology
+
+</button>
+
+<button onclick="fillQuestion('Explain Healthcare Billing')">
+
+Billing
+
+</button>
+
+</div>
+
+<!-- Chat Area -->
+
+<div
+class="chat-area"
+id="messages">
+
+{% if chats|length == 0 %}
+
+<div class="bot fade">
+
+<h2>
+
+👋 Welcome
+
+</h2>
+
+<p>
+
+I am your AI Medical Coding Trainer.
+
+</p>
+
+<br>
+
+<p>
+
+Ask me about:
+
+</p>
+
+<ul>
+
+<li>Medical Coding</li>
+
+<li>ICD-10-CM</li>
+
+<li>CPT Codes</li>
+
+<li>HCPCS</li>
+
+<li>Medical Terminology</li>
+
+<li>Healthcare Billing</li>
+
+<li>Interview Preparation</li>
+
+</ul>
+
+</div>
+
+{% endif %}
+<!-- ================= CHAT HISTORY ================= -->
+
+{% for chat in chats %}
+
+<!-- User Message -->
+
+<div class="chat-row user-row">
+
+<div class="chat-box user">
+
+<div class="message-header">
+
+<span class="avatar user-avatar">
+
+👤
+
+</span>
+
+<strong>You</strong>
+
+</div>
+
+<div class="message mt-10">
+
+{{ chat.user }}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- AI Message -->
+
+<div class="chat-row bot-row">
+
+<span class="avatar bot-avatar">
+
+🤖
+
+</span>
+
+<div class="chat-box bot">
+
+<div class="message-header">
+
+<strong>
+
+AI Medical Coding Trainer
+
+</strong>
+
+<span class="badge">
+
+Qwen 2.5
+
+</span>
+
+</div>
+
+<div class="message mt-20">
+
+{{ chat.bot
+| replace('\n','<br>')
+| safe }}
+
+</div>
+
+<div class="mt-20">
+
+<button
+class="copy-btn"
+onclick="copyResponse(this)">
+
+📋 Copy
+
+</button>
+
+<button
+class="btn btn-success"
+
+onclick="speakResponse(this)">
+
+🔊 Speak
+
+</button>
+
+<button
+class="btn"
+
+onclick="likeResponse(this)">
+
+👍
+
+</button>
+
+<button
+class="btn"
+
+onclick="dislikeResponse(this)">
+
+👎
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+<!-- Typing Animation -->
+
+<div
+class="typing"
+id="typing">
+
+<span></span>
+
+<span></span>
+
+<span></span>
+
+</div>
+
+</div>
+
+<!-- ================= INPUT FORM ================= -->
+
+<form
+method="POST"
+id="chatForm">
+
+<div class="input-area">
+
+<input
+
+type="text"
+
+id="message"
+
+name="message"
+
+placeholder="Ask anything about Medical Coding..."
+
+autocomplete="off"
+
+required>
+
+<button
+
+type="button"
+
+class="voice"
+
+onclick="startVoice()">
+
+🎤
+
+</button>
+
+<button
+
+type="submit"
+
+class="send">
+
+<i class="fas fa-paper-plane"></i>
+
+Send
+
+</button>
+
+<button
+
+type="button"
+
+class="clear"
+
+onclick="clearChat()">
+
+🗑
+
+</button>
+
+</div>
+
+</form>
+
+<!-- Footer -->
+
+<div class="footer">
+
+🏥 AI Medical Coding Trainer
+
+&nbsp;|&nbsp;
+
+Flask + Ollama + Qwen2.5
+
+</div>
+
+</div>
+
+<!-- End Main -->
+
+</div>
+
+<!-- End Container -->
+ <!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+// ---------- Fill Suggestions ----------
+
+function fillQuestion(question){
+
+document.getElementById("message").value=question;
+
+document.getElementById("message").focus();
+
+}
+
+// ---------- Auto Scroll ----------
+
+function scrollChat(){
+
+const chat=document.getElementById("messages");
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+window.onload=scrollChat;
+
+
+// ---------- Enter Key ----------
+
+document.getElementById("message").addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+
+e.preventDefault();
+
+document.getElementById("typing").style.display="flex";
+
+document.getElementById("chatForm").submit();
+
+}
+
+});
+
+
+// ---------- Typing Animation ----------
+
+document.getElementById("chatForm").addEventListener("submit",function(){
+
+document.getElementById("typing").style.display="flex";
+
+});
+
+
+// ---------- Voice Input ----------
+
+function startVoice(){
+
+if(!('webkitSpeechRecognition' in window)){
+
+alert("Speech Recognition is not supported.");
+
+return;
+
+}
+
+const recognition=new webkitSpeechRecognition();
+
+recognition.lang="en-US";
+
+recognition.interimResults=false;
+
+recognition.start();
+
+const btn=document.querySelector(".voice");
+
+btn.classList.add("recording");
+
+recognition.onresult=function(event){
+
+document.getElementById("message").value=
+
+event.results[0][0].transcript;
+
+btn.classList.remove("recording");
+
+};
+
+recognition.onerror=function(){
+
+btn.classList.remove("recording");
+
+};
+
+recognition.onend=function(){
+
+btn.classList.remove("recording");
+
+};
+
+}
+
+
+// ---------- Speak Response ----------
+
+function speakResponse(button){
+
+const msg=
+
+button.parentElement.parentElement
+
+.querySelector(".message").innerText;
+
+speechSynthesis.cancel();
+
+const speech=new SpeechSynthesisUtterance(msg);
+
+speech.rate=1;
+
+speech.pitch=1;
+
+speech.volume=1;
+
+speech.lang="en-US";
+
+speechSynthesis.speak(speech);
+
+}
+
+
+// ---------- Copy ----------
+
+function copyResponse(button){
+
+const text=
+
+button.parentElement.parentElement
+
+.querySelector(".message").innerText;
+
+navigator.clipboard.writeText(text);
+
+button.innerHTML="✅ Copied";
+
+setTimeout(function(){
+
+button.innerHTML="📋 Copy";
+
+},1500);
+
+}
+
+
+// ---------- Like ----------
+
+function likeResponse(button){
+
+button.innerHTML="❤️";
+
+}
+
+
+// ---------- Dislike ----------
+
+function dislikeResponse(button){
+
+button.innerHTML="💔";
+
+}
+
+
+// ---------- Clear Chat ----------
+
+function clearChat(){
+
+if(confirm("Clear current chat?")){
+
+window.location.href="/clear_chat";
+
+}
+
+}
+
+
+// ---------- Dark Mode ----------
+
+function toggleDarkMode(){
+
+document.body.classList.toggle("dark");
+
+localStorage.setItem(
+
+"theme",
+
+document.body.classList.contains("dark")
+
+);
+
+}
+
+window.onload=function(){
+
+scrollChat();
+
+if(localStorage.getItem("theme")=="true"){
+
+document.body.classList.add("dark");
+
+}
+
+}
+
+
+// ---------- Download Chat ----------
+
+function downloadChat(){
+
+let text="Medical Coding AI Chat\\n\\n";
+
+document.querySelectorAll(".chat-box").forEach(function(box){
+
+text+=box.innerText+"\\n\\n";
+
+});
+
+const blob=new Blob([text],{type:"text/plain"});
+
+const a=document.createElement("a");
+
+a.href=URL.createObjectURL(blob);
+
+a.download="MedicalCodingChat.txt";
+
+a.click();
+
+}
+
+
+// ---------- AI Greeting ----------
+
+{% if chats %}
+
+setTimeout(function(){
+
+const latest=`{{ chats[-1].bot|replace('`','\\`') }}`;
+
+const speech=new SpeechSynthesisUtterance(latest);
+
+speech.rate=1;
+
+speech.pitch=1;
+
+speech.volume=.9;
+
+},500);
+
+{% endif %}
+
+</script>
+
+</body>
+
+</html>

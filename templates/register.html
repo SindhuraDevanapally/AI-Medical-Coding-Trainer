@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register | AI Medical Coding Trainer</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(135deg,#0F52BA,#00C6A7);
+
+}
+
+.container{
+
+width:420px;
+
+background:white;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0px 10px 30px rgba(0,0,0,.3);
+
+}
+
+h1{
+
+text-align:center;
+
+color:#0F52BA;
+
+margin-bottom:10px;
+
+}
+
+p{
+
+text-align:center;
+
+color:gray;
+
+margin-bottom:25px;
+
+}
+
+input{
+
+width:100%;
+
+padding:15px;
+
+margin-bottom:15px;
+
+border-radius:10px;
+
+border:2px solid #ddd;
+
+font-size:16px;
+
+outline:none;
+
+transition:.3s;
+
+}
+
+input:focus{
+
+border-color:#0F52BA;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+background:#0F52BA;
+
+color:white;
+
+border:none;
+
+border-radius:10px;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#0a3d91;
+
+}
+
+.login{
+
+margin-top:20px;
+
+text-align:center;
+
+}
+
+.login a{
+
+text-decoration:none;
+
+color:#0F52BA;
+
+font-weight:bold;
+
+}
+
+.footer{
+
+margin-top:25px;
+
+text-align:center;
+
+color:gray;
+
+font-size:13px;
+
+}
+
+.logo{
+
+text-align:center;
+
+font-size:60px;
+
+margin-bottom:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+🏥
+</div>
+
+<h1>AI Medical Coding Trainer</h1>
+
+<p>Create your account</p>
+
+<form method="POST">
+
+<input
+type="text"
+name="fullname"
+placeholder="👤 Full Name"
+required>
+
+<input
+type="email"
+name="email"
+placeholder="📧 Email"
+required>
+
+<input
+type="text"
+name="username"
+placeholder="👨 Username"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="🔒 Password"
+required>
+
+<input
+type="password"
+name="confirm_password"
+placeholder="🔐 Confirm Password"
+required>
+
+<button type="submit">
+
+Create Account
+
+</button>
+
+</form>
+
+<div class="login">
+
+Already have an account?
+
+<br><br>
+
+<a href="/">Login Here</a>
+
+</div>
+
+<div class="footer">
+
+AI Medical Coding Trainer<br>
+
+Powered by Flask + Ollama + Qwen2.5
+
+</div>
+
+</div>
+
+</body>
+
+</html>

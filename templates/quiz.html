@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Medical Coding Quiz</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:#f4f7fb;
+
+padding:40px;
+
+}
+
+.container{
+
+width:700px;
+
+margin:auto;
+
+background:white;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:0 0 15px rgba(0,0,0,.2);
+
+}
+
+h1{
+
+text-align:center;
+
+color:#0B5ED7;
+
+}
+
+.question{
+
+margin-top:30px;
+
+font-size:20px;
+
+font-weight:bold;
+
+}
+
+.option{
+
+margin:12px 0;
+
+}
+
+button{
+
+margin-top:30px;
+
+padding:12px 30px;
+
+background:#0B5ED7;
+
+color:white;
+
+border:none;
+
+border-radius:8px;
+
+font-size:18px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#084298;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Medical Coding Quiz</h1>
+
+<form method="POST" action="/submit_quiz">
+
+{% for question in questions %}
+
+<div class="question">
+
+{% for question in questions %}
+
+{% set question_index = loop.index0 %}
+
+<div class="question">
+
+Q{{ loop.index }}.
+{{ question.question }}
+
+</div>
+
+{% for option in question.options %}
+
+<div class="option">
+
+<input
+type="radio"
+name="q{{ question_index }}"
+value="{{ option }}"
+required>
+
+{{ option }}
+
+</div>
+
+{% endfor %}
+
+<input
+type="hidden"
+name="answer{{ question_index }}"
+value="{{ question.answer }}">
+
+{% endfor %}
+
+<input
+
+type="hidden"
+
+name="answer{{ loop.index0 }}"
+
+value="{{ question.answer }}">
+
+{% endfor %}
+
+<button type="submit">
+
+Submit Quiz
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

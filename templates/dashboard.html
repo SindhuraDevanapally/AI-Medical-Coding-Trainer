@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | AI Medical Coding Trainer</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f7fb;
+display:flex;
+height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:260px;
+background:#0F52BA;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+padding:14px;
+margin:8px 0;
+border-radius:10px;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:white;
+color:#0F52BA;
+}
+
+/* Main */
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* Header */
+
+.header{
+background:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.header h1{
+color:#0F52BA;
+}
+
+.profile{
+font-size:18px;
+font-weight:bold;
+}
+
+/* Cards */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+padding:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,.15);
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h2{
+font-size:35px;
+color:#0F52BA;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:17px;
+color:gray;
+}
+
+/* Quick Actions */
+
+.actions{
+padding:0 25px 25px;
+}
+
+.actions h2{
+margin-bottom:20px;
+color:#0F52BA;
+}
+
+.buttons{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.buttons a{
+text-decoration:none;
+}
+
+.buttons button{
+
+padding:15px 25px;
+
+border:none;
+
+border-radius:10px;
+
+background:#0F52BA;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.buttons button:hover{
+
+background:#09357d;
+
+}
+
+/* Progress */
+
+.progress{
+
+margin:25px;
+
+background:white;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:0 3px 10px rgba(0,0,0,.15);
+
+}
+
+.progress h2{
+
+color:#0F52BA;
+
+margin-bottom:20px;
+
+}
+
+.progress ul{
+
+margin-left:20px;
+
+}
+
+.progress li{
+
+margin:12px 0;
+
+font-size:17px;
+
+}
+
+.footer{
+
+margin-top:auto;
+
+text-align:center;
+
+padding:15px;
+
+color:gray;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🏥 Medical AI</h2>
+
+<a href="/dashboard">🏠 Dashboard</a>
+
+<a href="/chatbot">💬 AI Chat</a>
+
+<a href="/learn">📚 Learn</a>
+
+<a href="/quiz">📝 Quiz</a>
+
+<a href="/interview">🎤 Interview Mode</a>
+
+<a href="/progress">📈 Progress</a>
+
+<a href="/certificate">🏆 Certificate</a>
+
+<a href="/">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<div>
+
+<h1>🏥 AI Medical Coding Trainer</h1>
+
+<p>Learn • Practice • Interview Preparation</p>
+
+</div>
+
+<div class="profile">
+
+<h2>👤 Welcome {{ username }}</h2>
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h2>15</h2>
+
+<p>Topics Learned</p>
+
+</div>
+
+<div class="card">
+
+<h2>92%</h2>
+
+<p>Quiz Score</p>
+
+</div>
+
+<div class="card">
+
+<h2>18</h2>
+
+<p>Study Hours</p>
+
+</div>
+
+<div class="card">
+
+<h2>12</h2>
+
+<p>Bookmarks</p>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<h2>🚀 Quick Actions</h2>
+
+<div class="buttons">
+
+<a href="/chatbot"><button>💬 Start AI Chat</button></a>
+
+<a href="/learn"><button>📚 Learn Topics</button></a>
+
+<a href="/quiz"><button>📝 Take Quiz</button></a>
+
+<a href="/interview"><button>🎤 Interview Practice</button></a>
+
+<a href="/progress"><button>📈 View Progress</button></a>
+
+<a href="/certificate"><button>🏆 Certificate</button></a>
+
+</div>
+
+</div>
+
+<div class="progress">
+
+<h2>📊 Today's Progress</h2>
+
+<ul>
+
+<li>✅ Completed ICD-10 Basics</li>
+
+<li>✅ Completed CPT Introduction</li>
+
+<li>⭐ Quiz Score: 9 / 10</li>
+
+<li>🔥 Current Learning Streak: 5 Days</li>
+
+<li>📖 Next Topic: HCPCS Coding</li>
+
+</ul>
+
+</div>
+
+<div class="footer">
+
+AI Medical Coding Trainer • Flask + Ollama + Qwen2.5
+
+</div>
+
+</div>
+
+</body>
+
+</html>
